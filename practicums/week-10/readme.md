@@ -42,7 +42,7 @@ std::cout << strcat(str, str) << std::endl;
 Тази библиотека ни дава функции за работа с низове:
 - [`strlen(const char* str)`](https://en.cppreference.com/cpp/string/byte/strlen) - Връща дължината на стринг (броят елементи до първия '\0').
 - [`strcmp(const char* lhs, const char* rhs)`](https://en.cppreference.com/cpp/string/byte/strcmp) - Сравнява два низа лексикографски. Връща `0`, ако `lhs == rhs`. Връща положително число, ако `lhs > rhs`. Връща отрицателно число, ако `lhs < rhs`.
-- [`strspn(const char* dest, const char* src)`](https://en.cppreference.com/cpp/string/byte/strspn) - Връща, до кой елемент низовете са равни (като брой елементи).
+- [`strspn(const char* dest, const char* src)`](https://en.cppreference.com/cpp/string/byte/strspn) - Връща дължината на началната част на `dest`, съставена само от символи, които се съдържат в `src`.
 - [`strcat(char* dest, const char* src)`](https://en.cppreference.com/cpp/string/byte/strcat) | [`strncat(char* dest, const char* src, std::size_t count)`](https://en.cppreference.com/cpp/string/byte/strncat) - Залепя елементите на втория низ към първия. Връща указател към първия низ, защото там се записват промените. Има и следната *safe* версия: [`strcat_s`](https://en.cppreference.com/c/string/byte/strcat).
 - [`strcpy(char* dest, const char* src)`](https://en.cppreference.com/cpp/string/byte/strcpy) | [`strncpy(char* dest, const char* src, std::size_t count)`](https://en.cppreference.com/cpp/string/byte/strncpy) - Копира елементите на втория масив в първия. Функцията директно присвоява елементите на съответните индекси (включително `'\0'`)! Има и следната *safe* версия: [`strcpy_s`](https://en.cppreference.com/c/string/byte/strcpy).
 - [`strstr(const char* haystack, const char* needle)`](https://en.cppreference.com/cpp/string/byte/strstr) - Връща указател към първия елемент на намерения подниз в низа. Ако не е намерен подниз, връща `nullptr`. Ако се подаде празен подниз, връща указател към първия елемент на низ.
@@ -96,7 +96,7 @@ std::cout << std::endl << str << std::endl;
 Напишете **ваши имплементации** (без да използвате библиотеката `<cstring>`) на функциите `strlen`, `strcmp`, `strspn`, `strcat`, `strcpy`, `strstr`, `strchr`, `atoi`, `atof`.
 
 ## Задача 2
-Напишете функции, които приемат низ и го преобразуват в съответния стил. Стиловете са: `Capital case`, `lower case`, `UPPER CASE`, `camelCase`, `PascalCase`, `snake_case`, `SCREAMING_SNAKE_CASE`, `kebab-case`, `Train-Case`.
+Напишете функции, които приемат низ и го преобразуват в съответния стил. Стиловете са: `Capital Case`, `lower case`, `UPPER CASE`, `camelCase`, `PascalCase`, `snake_case`, `SCREAMING_SNAKE_CASE`, `kebab-case`, `Train-Case`.
 
 ## Задача 3
 Напишете функция, която приема низ и символ. Функцията трябва да премахва всички срещания на този символ в началото на низа.
@@ -131,14 +131,14 @@ All guests must come in <любим цвят>.
 
 Изход: 
 ```
-Georgi Ivanov has a birthday at 01.01. 
-He is becoming 27 and is expecting you at Konyavo village,Dimitar Stoyanov street #3.
+Georgi Ivanov has a birthday at 01.01.
+He is becoming 27 and is expecting you at Konyavo village, Dimitar Stoyanov street #3.
 All guests must come in Royal purple.
 ``` 
 (Днес сме 10.12.2026)
 
 ## Задача 5
-Напишете функция, която получава *"изречение"* и връща най-дългата дума от него.
+Напишете функция, която получава *"изречение"* и връща указател към първия елемент на най-дългата дума от него.
 
 "*Изречение*" е низ от "*думи*", разделени със сепаратор (обикновено символ ' ').
 
@@ -162,7 +162,7 @@ All guests must come in Royal purple.
 Изход: `day! the is Today`
 
 ## Задача 7
-Напишете функция, която получава низ и два негови подниза. Функцията да разменя първото срещане на първия подниз, с последното срещане на втория подниз.
+Напишете функция, която получава изречение и две негови думи. Функцията да разменя първото срещане на първата дума, с последното срещане на втория дума.
 
 Пример: 
 
